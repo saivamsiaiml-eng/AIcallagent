@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.py[cod]
+ngrok.exe
+student_bookings.json
+desktop.ini
