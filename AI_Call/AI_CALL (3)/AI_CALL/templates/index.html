@@ -3,31 +3,69 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>AI Call Dashboard</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <meta name="theme-color" content="#07111f" />
+    <title>AI Call Agent | Control Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
   </head>
   <body>
-    <main class="card">
-      <h1>AI Sales Call</h1>
+    <main class="shell">
+      <nav class="topbar" aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="AI Call Agent home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10.01 10.01 0 0 0 12 2Zm4.1 14.3a1.3 1.3 0 0 1-1.8.1l-1.7-1.4a1.5 1.5 0 0 0-1.9 0l-1.7 1.4a1.3 1.3 0 0 1-1.8-.1l-1.1-1.1a1.3 1.3 0 0 1-.1-1.8l1.4-1.7a1.5 1.5 0 0 0 0-1.9L5.9 8.1A1.3 1.3 0 0 1 6 6.3l1.1-1.1A1.3 1.3 0 0 1 8.9 5l1.7 1.4a1.5 1.5 0 0 0 1.9 0L14.2 5a1.3 1.3 0 0 1 1.8.1l1.1 1.1a1.3 1.3 0 0 1 .1 1.8l-1.4 1.7a1.5 1.5 0 0 0 0 1.9l1.4 1.7a1.3 1.3 0 0 1-.1 1.8Z"/></svg>
+          </span>
+          <span>AI Call <strong>Agent</strong></span>
+        </a>
+        <div class="health-pill"><span class="health-dot"></span><span id="healthLabel">Checking service</span></div>
+      </nav>
 
-      <div class="field">
-        <label for="phone">Phone number</label>
-        <input id="phone" placeholder="+1234567890" />
-      </div>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">VOICE AUTOMATION CONTROL CENTER</p>
+          <h1>Start smarter<br /><span>customer conversations.</span></h1>
+          <p class="subtitle">Connect your Twilio number and launch an outbound AI counseling call from one secure workspace.</p>
+        </div>
 
-      <div class="actions">
-        <button id="callBtn" class="primary">Call</button>
-        <div id="status" class="status">Idle</div>
-      </div>
+        <div class="call-card">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">NEW OUTBOUND CALL</p>
+              <h2>Call a lead</h2>
+            </div>
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1.1.5 1.1 1.1v3.5c0 .6-.5 1.1-1.1 1.1C10.2 21.2 2.8 13.8 2.8 3.7c0-.6.5-1.1 1.1-1.1h3.5c.6 0 1.1.5 1.1 1.1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1Z"/></svg>
+            </span>
+          </div>
 
-      <div class="connecting" id="connecting" aria-hidden="true">
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="label">Connecting…</div>
-      </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <div class="input-wrap">
+              <span class="country">+</span>
+              <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="1 555 123 4567" />
+            </div>
+            <p class="field-help">Use international format with country code.</p>
+          </div>
 
-      <p class="hint">Make sure your `.env` has Twilio keys and `VOICE_WEBHOOK_URL` set.</p>
+          <button id="callBtn" class="primary" type="button">
+            <span id="buttonLabel">Start call</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <div class="status-row" role="status" aria-live="polite">
+            <span class="status-indicator" id="statusIndicator"></span>
+            <span id="status">Ready to connect</span>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>Twilio Voice</span>
+        <span class="footer-separator"></span>
+        <span>Course counseling workflow</span>
+      </footer>
     </main>
 
     <script src="/static/app.js"></script>

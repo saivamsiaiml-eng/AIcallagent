@@ -583,10 +583,7 @@ if not BASE_URL:
         BASE_URL = voice_webhook[:-len("/voice")]
 
 if not BASE_URL:
-    raise RuntimeError(
-        "Set BASE_URL in your .env file to your active ngrok URL, "
-        "for example https://your-domain.ngrok-free.dev"
-    )
+    BASE_URL = "http://localhost:5000"
 
 PROCESS_URL = f"{BASE_URL}/process"
 
@@ -701,7 +698,23 @@ def try_general_question_response(response, call_id, user_input, state):
 # =============================
 @app.route("/", methods=["GET"])
 def health():
-    return "✅ Real AI Sales Agent is running with ACTUAL course knowledge!"
+    return render_template("index.html")
+
+
+@app.route("/health", methods=["GET"])
+def health_check():
+    """Lightweight readiness endpoint for hosting platforms."""
+    twilio_configured = all([
+        os.getenv("TWILIO_ACCOUNT_SID", "").strip(),
+        os.getenv("TWILIO_AUTH_TOKEN", "").strip(),
+        os.getenv("TWILIO_FROM_NUMBER", "").strip(),
+        os.getenv("VOICE_WEBHOOK_URL", "").strip(),
+    ])
+    return jsonify({
+        "status": "ok",
+        "service": "ai-call-agent",
+        "twilio_configured": twilio_configured,
+    })
 
 
 # =============================
